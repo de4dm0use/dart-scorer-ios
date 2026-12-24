@@ -1,0 +1,34 @@
+name: DartScorer
+options:
+  bundleIdPrefix: uk.co.de4dm0use
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  DartScorer:
+    type: application
+    platform: iOS
+    sources:
+      - path: DartScorer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.de4dm0use.dartscorer
+        PRODUCT_NAME: Dart Scorer
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UICameraUsageDescription: "The camera is used to detect darts on your dartboard."
+        GENERATE_INFOPLIST_FILE: YES
+    scheme:
+      testTargets:
+        - DartScorerTests
+  DartScorerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DartScorerTests
+    dependencies:
+      - target: DartScorer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.de4dm0use.dartscorer.tests
+        GENERATE_INFOPLIST_FILE: YES
